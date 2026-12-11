@@ -6,7 +6,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "yuque-mcp@1.0.0"
+        "yuque-mcp@1.2.0"
       ]
     }
   }

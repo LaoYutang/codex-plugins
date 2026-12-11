@@ -2,7 +2,7 @@
 
 一个面向支持本地 MCP 的 Codex 桌面环境的语雀知识库插件。它将语雀 MCP 工具、`yuque` 统一入口和八个专用技能打包在一起，可以搜索、阅读、总结、整理和维护个人语雀知识库。其他宿主需支持 stdio MCP 并配置凭据转发；云端环境需要单独配置运行依赖和 Token。
 
-当前版本：**0.2.1**。
+当前版本：**0.3.0**。
 
 ## 功能
 
@@ -14,7 +14,7 @@
 
 ## 安装
 
-需要先安装 Node.js 18 或以上版本、npm，以及支持本地插件和 stdio MCP 的 Codex 桌面应用或 CLI。
+需要先安装 Node.js 20 或以上版本、npm，以及支持本地插件和 stdio MCP 的 Codex 桌面应用或 CLI。MCP 的运行时依赖 `marked` 要求 Node.js 20 或以上版本。
 
 添加 GitHub 插件市场并安装语雀插件：
 
@@ -47,19 +47,19 @@ codex plugin add yuque@laoyutang-plugins
 
 ## 配置语雀 Token
 
-插件通过环境变量 `YUQUE_PERSONAL_TOKEN` 读取你的个人语雀 Token。不要把 Token 写进仓库或提交到 Git。
+插件通过环境变量 `YUQUE_TOKEN` 读取你的语雀 Token。个人知识库使用个人 Token。团队知识库可使用团队 Token，并将 `YUQUE_HOST` 设为对应的语雀站点。不要把 Token 写进仓库或提交到 Git。
 
 当前 PowerShell 会话临时设置：
 
 ```powershell
-$env:YUQUE_PERSONAL_TOKEN = "你的语雀 Token"
+$env:YUQUE_TOKEN = "你的语雀 Token"
 ```
 
 为当前 Windows 用户持久设置：
 
 ```powershell
 [Environment]::SetEnvironmentVariable(
-  "YUQUE_PERSONAL_TOKEN",
+  "YUQUE_TOKEN",
   "你的语雀 Token",
   "User"
 )
@@ -71,15 +71,13 @@ Token 必须配置在实际运行 MCP 服务的环境中。桌面电脑的环境
 
 ### 可选：自定义语雀 API 地址
 
-默认连接 `https://www.yuque.com/api/v2`。需要连接其他语雀站点时，在运行 MCP 的环境中设置完整 API 地址：
+默认连接 `https://www.yuque.com/api/v2`。需要连接其他语雀站点时，在运行 MCP 的环境中设置站点地址：
 
 ```powershell
-$env:YUQUE_BASE_URL = "https://your-space.yuque.com/api/v2"
+$env:YUQUE_HOST = "https://your-space.yuque.com"
 ```
 
-如需持久设置，可用上面的 `SetEnvironmentVariable` 方法设置 `YUQUE_BASE_URL`，然后重启桌面应用。插件的 Codex 兼容配置会转发这个变量；地址应包含 `/api/v2`，不能只填写站点域名。
-
-当前固定的 npm 正式版 `1.0.0` 使用 `YUQUE_PERSONAL_TOKEN` 和可选的 `YUQUE_BASE_URL`。MCP 主分支新增的 `YUQUE_TOKEN`、`YUQUE_HOST` 尚未进入该正式版，配置本插件时请使用正式版支持的变量。
+`YUQUE_HOST` 接受站点根地址或包含 `/api/v2` 的完整 API 地址。也可以用上面的 `SetEnvironmentVariable` 方法持久设置，再重启桌面应用。
 
 ## 使用示例
 
@@ -117,29 +115,28 @@ $env:YUQUE_BASE_URL = "https://your-space.yuque.com/api/v2"
 - 根目录 `plugin.json` 声明标准 Schema、包名称和版本。
 - `skills/` 自动发现技能；根目录 `mcp.json` 声明 MCP 服务和明确的传输类型。
 - OpenAI 专有展示信息放在 `extensions.com.openai.interface`。
-- 旧 `.codex-plugin/plugin.json` 仍受支持；本插件同时保留它和 `.mcp.json`，兼容旧客户端并声明 `YUQUE_PERSONAL_TOKEN` 和 `YUQUE_BASE_URL` 的环境变量转发。
+- `.codex-plugin/plugin.json` 和 `.mcp.json` 提供 Codex 兼容入口。`.mcp.json` 声明 `YUQUE_TOKEN` 和 `YUQUE_HOST` 的环境变量转发。
 
-便携 MCP 标准没有任意环境变量占位符或 `env_vars` 字段，所以 `mcp.json` 不写 Token，也不使用 `${YUQUE_PERSONAL_TOKEN}`。支持环境覆盖的 Codex 运行时从兼容配置中读取同名服务的 `env_vars`；其他宿主需自行设置凭据传递。Token 配置失败时应检查实际运行环境。参见 [Agent Plugins MCP 规范](https://agent-plugins.org/plugin-authors/mcp-servers)及 [Codex 环境覆盖实现](https://github.com/openai/codex/blob/main/codex-rs/core-plugins/src/agent_plugin_mcp_overlay.rs)。
+支持环境覆盖的 Codex 运行时从 `.mcp.json` 读取同名服务的 `env_vars`。使用标准 `mcp.json` 的其他宿主需在 MCP 进程的环境中设置 `YUQUE_TOKEN`，并按需设置 `YUQUE_HOST`。参见 [Agent Plugins MCP 规范](https://agent-plugins.org/plugin-authors/mcp-servers)及 [Codex 环境覆盖实现](https://github.com/openai/codex/blob/main/codex-rs/core-plugins/src/agent_plugin_mcp_overlay.rs)。
 
 ## 排查入口与连接
 
-- **仍然只有八个技能**：确认已安装版本为 `0.2.1`，重新安装后重启应用并新建聊天，搜索 `yuque` 或完整技能名称。
+- **仍然只有八个技能**：确认已安装版本为 `0.3.0`，重新安装后重启应用并新建聊天，搜索 `yuque` 或完整技能名称。
 - **有 `yuque` 入口，但没有工具**：检查插件是否启用，运行环境中的 Node.js/npm 是否可用，以及 `yuque-mcp` 服务是否启动成功。
-- **工具返回认证或权限错误**：在 MCP 所在环境中检查 `YUQUE_PERSONAL_TOKEN` 的配置和语雀访问权限，不要把 Token 发到聊天或写进插件文件。
-- **自定义站点连接失败**：检查 MCP 所在环境中的 `YUQUE_BASE_URL` 是否为包含 `/api/v2` 的完整 API 地址，以及当前 Codex 是否支持兼容配置的环境变量转发。
+- **工具返回认证或权限错误**：在 MCP 所在环境中检查 `YUQUE_TOKEN` 的配置和语雀访问权限，不要把 Token 发到聊天或写进插件文件。
+- **自定义站点连接失败**：检查 MCP 所在环境中的 `YUQUE_HOST` 是否指向正确的语雀站点。使用团队 Token 时，检查站点是否与 Token 所属团队一致。
 - **在远程或云端任务中不可用**：在该执行环境单独安装依赖、连接 MCP 和配置 Token，再新建聊天。
 
 ## 上游来源与同步
 
 八个专用技能来自 [yuque/yuque-ecosystem](https://github.com/yuque/yuque-ecosystem)，MCP 来自 [yuque/yuque-mcp-server](https://github.com/yuque/yuque-mcp-server)。`yuque` 统一入口由本插件维护。
 
-0.2.1 已同步八个技能的最新兼容声明，并修正三个技能中列知识库的调用示例：通过 `yuque_get_user` 获取 `login` 后传给 `yuque_list_books`。MCP 保持官方 npm 正式版 `1.0.0`，并补充该版本已支持的自定义 API 地址转发。检查日期、提交和本地兼容调整见 [UPSTREAM.md](UPSTREAM.md)。
+0.3.0 固定使用官方 `yuque-mcp@1.2.0`，按新版的搜索结果结构、知识库列表参数和分页规则更新技能。检查日期、提交和本地调整见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 安全说明
 
 - 仓库只声明环境变量名称，不包含你的语雀 Token。
 - 每位使用者都应配置自己的 Token，并只授予必要权限。
-- 插件通过固定版本的 `yuque-mcp@1.0.0` npm 包连接语雀。
 
 ## License
 

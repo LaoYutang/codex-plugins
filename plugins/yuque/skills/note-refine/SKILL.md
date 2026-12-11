@@ -128,6 +128,8 @@ Ask the user: "要把优化后的内容更新到原文档吗？"
 
 **If the user confirms and the source was a Yuque document:**
 
+For a sheet, table, board, or thread, present the refined text in chat. If the source contains rich content that the Markdown view cannot preserve, present the revision in chat for manual application. Send Markdown `body` updates separately from `title`, `slug`, and `public` changes.
+
 ```
 Tool: yuque_update_doc
 Parameters:

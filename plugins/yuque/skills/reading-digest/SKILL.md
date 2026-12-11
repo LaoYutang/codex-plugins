@@ -26,6 +26,7 @@ All tools are from the `yuque-mcp` server:
 - `yuque_get_doc` — Read full document content
 - `yuque_list_books` — List user's knowledge bases (to find the target repo for saving)
 - `yuque_create_doc` — Create a new document (to save reading notes)
+- `yuque_update_doc` — Replace an existing reading note when requested
 - `yuque_search` — Search for existing reading notes to avoid duplicates
 
 ## Workflow
@@ -128,9 +129,9 @@ Parameters:
   type: "doc"
 ```
 
-If a duplicate is found, ask the user: "已经存在一份关于这篇文章的阅读笔记，要覆盖还是创建新的？"
+Check `items` for a note about the same article in the target knowledge base. Match `book.namespace` or the namespace in the item's `url`, and advance `page` if more results remain. If a duplicate is found, ask whether to replace it or create a separate note. For a confirmed replacement, use `yuque_update_doc` with the existing document ID or slug and the new Markdown `body`.
 
-Then create the document:
+To save a separate note, create a document:
 
 ```
 Tool: yuque_create_doc
@@ -140,7 +141,7 @@ Parameters:
   body: "<generated reading notes in markdown>"
 ```
 
-After saving, confirm: "阅读笔记已保存到「[知识库名称]」：[新文档链接]"
+After saving, confirm with the document link. For a newly created document, use the returned `slug` with the target site's URL and namespace.
 
 If the user doesn't want to save, just present the reading notes in the chat.
 
