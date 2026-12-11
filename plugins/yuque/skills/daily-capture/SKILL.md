@@ -67,7 +67,7 @@ Parameters:
   type: "doc"
 ```
 
-If no log exists for today, create one:
+Check `items` for a log whose title date and knowledge base match the target. Use `book.namespace` or the namespace in the item's `url`, and advance `page` if more results remain. Only create a log when the search succeeded and found no match for today:
 
 ```
 Tool: yuque_create_doc
@@ -77,13 +77,13 @@ Parameters:
   body: "<capture log template>"
 ```
 
-If the log exists, append the new capture:
+If the log exists, use its `book.namespace` and `id` as a string, or take the namespace and slug from its `url`. Read its full body with `yuque_get_doc` before appending the new capture. If the Markdown view would lose rich content, return the entry in chat for manual insertion.
 
 ```
 Tool: yuque_update_doc
 Parameters:
   repo_id: "<namespace>"
-  doc_id: "<slug>"
+  doc_id: "<document ID as a string or slug>"
   body: "<existing content + new capture entry>"
 ```
 
@@ -114,7 +114,7 @@ Parameters:
   type: "doc"
 ```
 
-Fetch the content of recent capture logs (last 7 days or as specified by the user).
+Use `items` and page through the search results as needed. Match the dates in the log titles to the requested range (last 7 days by default), then fetch those logs with `yuque_get_doc`.
 
 #### Step 2: Analyze and Group
 

@@ -45,7 +45,10 @@ Tool: yuque_search
 Parameters:
   query: "<keywords>"
   type: "doc"
+  page: 1
 ```
+
+Read matches from `items` in the `{ total, items }` response. Advance `page` if more matches are needed and `total` indicates unread results. Stop if a page is empty.
 
 If the search returns no results:
 1. Try alternative keywords (synonyms, broader terms)
@@ -55,7 +58,7 @@ If the search returns no results:
 ### Step 3: Filter and Rank Results
 
 From the search results, select the top 3-5 most relevant documents based on:
-- Title relevance to the query
+- Title and `summary` relevance to the query
 - Document update time (prefer recent)
 - Repository context (focus on user's personal repos)
 
@@ -66,15 +69,11 @@ For each selected document, fetch the full content:
 ```
 Tool: yuque_get_doc
 Parameters:
-  repo_id: "<namespace>"    # e.g., "username/my-notes" (from search result's book.namespace)
-  doc_id: "<slug>"          # e.g., "api" (from search result's target.slug)
+  repo_id: "<item.book.namespace>"
+  doc_id: "<item.id as a string>"
 ```
 
-Note: The search result contains nested data. Extract these key fields:
-- `target.slug` → use as `doc_id`
-- `target.book.namespace` → use as `repo_id`
-- `target.title` → document title
-- `target.updated_at` → last update time
+If `book.namespace` is absent, extract the namespace and document slug from the path in the item's `url`. Use the item's `title`, `updated_at`, and `url` in the answer. Resolve relative links against the configured Yuque site's origin, which defaults to `https://www.yuque.com`.
 
 Read up to 3 documents. If the first document fully answers the question, you may skip the rest.
 

@@ -37,12 +37,12 @@ Determine what the user wants summarized:
 **Case A — Single Document:**
 The user provides a document link or specifies a document by name. Extract `repo_id` (namespace) and `doc_id` (slug) from the link.
 
-Yuque doc URL pattern: `https://www.yuque.com/{namespace}/{slug}`
+Yuque doc URL pattern: `https://{site}/{namespace}/{slug}`
 
 **Case B — Entire Knowledge Base:**
 The user provides a knowledge base link or name. Extract `repo_id` (namespace).
 
-Yuque repo URL pattern: `https://www.yuque.com/{namespace}`
+Yuque repo URL pattern: `https://{site}/{namespace}`
 
 If the user's input is ambiguous, ask: "你想总结单篇文档还是整个知识库？"
 
@@ -83,7 +83,11 @@ Then list all documents:
 Tool: yuque_list_docs
 Parameters:
   repo_id: "<namespace>"
+  offset: 0
+  limit: 100
 ```
+
+Advance `offset` by the number returned until the page is empty or repeats entries without adding any new ones.
 
 For knowledge base summaries, read up to 10 key documents (prioritize by TOC order and recent updates). Do NOT try to read every document in a large repo.
 

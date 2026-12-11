@@ -24,7 +24,6 @@ Analyze your existing Yuque documents to extract your unique writing style — v
 
 All tools are from the `yuque-mcp` server:
 
-- `yuque_get_user` — Get the current user's login name
 - `yuque_list_books` — List user's knowledge bases
 - `yuque_list_docs` — List documents in a knowledge base
 - `yuque_get_doc` — Read document content for style analysis
@@ -46,19 +45,24 @@ User specifies a knowledge base. Sample documents from it.
 **Case C — Auto-detect best samples:**
 If the user isn't sure, search for their most substantial documents:
 
-Call `yuque_get_user` to obtain the current user's `login`. The packaged `yuque-mcp@1.0.0` requires this login name when listing knowledge bases:
+List the authenticated user's repos:
 
 ```
 Tool: yuque_list_books
 Parameters:
-  login: "<login from yuque_get_user>"
+  offset: 0
+  limit: 100
 ```
 
 ```
 Tool: yuque_list_docs
 Parameters:
   repo_id: "<namespace>"
+  offset: 0
+  limit: 100
 ```
+
+For either list, advance `offset` by the number returned if more candidates are needed. Stop at an empty page or when a page adds no new entries.
 
 Select 5-10 documents that are:
 - Written by the user (not copied/quoted content)

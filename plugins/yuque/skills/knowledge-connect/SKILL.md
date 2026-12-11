@@ -24,7 +24,6 @@ Analyze documents in your Yuque knowledge base, find hidden connections between 
 
 All tools are from the `yuque-mcp` server:
 
-- `yuque_get_user` — Get the current user's login name
 - `yuque_list_books` — List user's knowledge bases
 - `yuque_list_docs` — List all documents in a knowledge base
 - `yuque_get_doc` — Read document content for analysis
@@ -46,12 +45,13 @@ User specifies a knowledge base. Analyze all documents within it.
 **Case C — Across knowledge bases:**
 User wants cross-repo connections. Analyze documents across multiple repos.
 
-For Case B/C, call `yuque_get_user` to obtain the current user's `login`, then list available repos. The packaged `yuque-mcp@1.0.0` requires this login name:
+For Case B/C, list the authenticated user's repos:
 
 ```
 Tool: yuque_list_books
 Parameters:
-  login: "<login from yuque_get_user>"
+  offset: 0
+  limit: 100
 ```
 
 Then list documents in the target repo(s):
@@ -60,7 +60,11 @@ Then list documents in the target repo(s):
 Tool: yuque_list_docs
 Parameters:
   repo_id: "<namespace>"
+  offset: 0
+  limit: 100
 ```
+
+For each list, advance `offset` by the number returned until the page is empty or repeats entries without adding any new ones.
 
 ### Step 2: Analyze Documents
 
@@ -103,6 +107,8 @@ Parameters:
   query: "[key topics from the document]"
   type: "doc"
 ```
+
+Read matches from `items`. Use the item's `book.namespace` and `id` (as a string) or extract the namespace and slug from its `url` when reading a related document. Use `page` for more matches when needed.
 
 ### Step 4: Present Connection Map
 
@@ -154,7 +160,7 @@ Parameters:
   doc_id: "<slug>"
 ```
 
-Append a "Related Notes" section at the end:
+For a Markdown document, append a "Related Notes" section to the full body. For a sheet, table, board, thread, or a document with rich content the Markdown view cannot preserve, present the suggested links in chat.
 
 ```markdown
 
@@ -176,7 +182,7 @@ Parameters:
   body: "<original content + related notes section>"
 ```
 
-Confirm: "已为 [N] 篇文档添加了交叉引用链接 ✅"
+Confirm the number of successful updates: "已为 [N] 篇文档添加了交叉引用链接 ✅"
 
 ## Guidelines
 

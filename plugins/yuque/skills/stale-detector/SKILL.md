@@ -23,7 +23,6 @@ Scan a Yuque knowledge base to discover documents that haven't been updated in a
 
 All tools are from the `yuque-mcp` server:
 
-- `yuque_get_user` — Get the current user's login name
 - `yuque_list_books` — List user's knowledge bases
 - `yuque_list_docs` — List all documents in a knowledge base with metadata
 - `yuque_get_doc` — Read document content for staleness analysis
@@ -37,15 +36,16 @@ All tools are from the `yuque-mcp` server:
 Extract `repo_id` (namespace) from the provided link or name.
 
 **Case B — User wants to scan all knowledge bases:**
-Call `yuque_get_user` to obtain the current user's `login`, then list all repos. The packaged `yuque-mcp@1.0.0` requires this login name, not a numeric user ID:
+List the authenticated user's repos:
 
 ```
 Tool: yuque_list_books
 Parameters:
-  login: "<login from yuque_get_user>"
+  offset: 0
+  limit: 100
 ```
 
-Present the list and let the user choose, or scan them one by one if the user confirms.
+Advance `offset` by the number returned until the page is empty or repeats entries without adding any new ones. Present the list and let the user choose, or scan them one by one if the user confirms.
 
 **Case C — User is vague:**
 Ask: "你想检查哪个知识库？我可以先列出你的所有知识库。"
@@ -58,15 +58,17 @@ Get all documents in the target knowledge base:
 Tool: yuque_list_docs
 Parameters:
   repo_id: "<namespace>"
+  offset: 0
+  limit: 100
 ```
+
+Advance `offset` by the number returned until the page is empty or repeats entries without adding any new ones.
 
 Extract key metadata for each document:
 - `title` — Document title
 - `slug` — Document identifier
 - `updated_at` — Last update timestamp
-- `created_at` — Creation timestamp
 - `word_count` — Document length
-- `status` — Publication status
 
 If the knowledge base is empty (no documents), inform the user: "这个知识库目前没有文档。"
 
