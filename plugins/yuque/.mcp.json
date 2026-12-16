@@ -4,13 +4,13 @@
       "command": "npx",
       "args": [
         "-y",
-        "yuque-mcp@1.2.0"
+        "yuque-mcp@1.3.1"
       ],
       "env_vars": [
         "YUQUE_TOKEN",
         "YUQUE_HOST"
       ],
-      "startup_timeout_sec": 30,
+      "startup_timeout_sec": 60,
       "tool_timeout_sec": 60
     }
   }

@@ -2,7 +2,7 @@
 
 一个面向支持本地 MCP 的 Codex 桌面环境的语雀知识库插件。它将语雀 MCP 工具、`yuque` 统一入口和八个专用技能打包在一起，可以搜索、阅读、总结、整理和维护个人语雀知识库。其他宿主需支持 stdio MCP 并配置凭据转发；云端环境需要单独配置运行依赖和 Token。
 
-当前版本：**0.3.0**。
+当前版本为 **0.4.0**。
 
 ## 功能
 
@@ -121,7 +121,7 @@ $env:YUQUE_HOST = "https://your-space.yuque.com"
 
 ## 排查入口与连接
 
-- **仍然只有八个技能**：确认已安装版本为 `0.3.0`，重新安装后重启应用并新建聊天，搜索 `yuque` 或完整技能名称。
+- **仍然只有八个技能**：确认已安装版本为 `0.4.0`，重新安装后重启应用并新建聊天，搜索 `yuque` 或完整技能名称。
 - **有 `yuque` 入口，但没有工具**：检查插件是否启用，运行环境中的 Node.js/npm 是否可用，以及 `yuque-mcp` 服务是否启动成功。
 - **工具返回认证或权限错误**：在 MCP 所在环境中检查 `YUQUE_TOKEN` 的配置和语雀访问权限，不要把 Token 发到聊天或写进插件文件。
 - **自定义站点连接失败**：检查 MCP 所在环境中的 `YUQUE_HOST` 是否指向正确的语雀站点。使用团队 Token 时，检查站点是否与 Token 所属团队一致。
@@ -131,7 +131,7 @@ $env:YUQUE_HOST = "https://your-space.yuque.com"
 
 八个专用技能来自 [yuque/yuque-ecosystem](https://github.com/yuque/yuque-ecosystem)，MCP 来自 [yuque/yuque-mcp-server](https://github.com/yuque/yuque-mcp-server)。`yuque` 统一入口由本插件维护。
 
-0.3.0 固定使用官方 `yuque-mcp@1.2.0`，按新版的搜索结果结构、知识库列表参数和分页规则更新技能。检查日期、提交和本地调整见 [UPSTREAM.md](UPSTREAM.md)。
+0.4.0 固定使用官方 `yuque-mcp@1.3.1`，修复了语雀搜索有匹配结果却显示零条的问题。新版还支持按章节读取和更新文档，创建 Markdown 文档时默认使用 YMD 引擎。检查日期、提交和接口说明见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 安全说明
 
