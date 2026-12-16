@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the yuque-mcp MCP server connected with a personal Yuque token
 metadata:
   author: LaoYutang
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Yuque — 语雀统一入口
@@ -35,7 +35,7 @@ If a request combines goals, run only the needed workflows in order; for example
 
 1. Discover the tools exposed by the configured `yuque-mcp` server. Hosts may prefix tool names. Use the available tool schema for exact names and arguments.
 2. For a Yuque document URL, use its knowledge-base namespace and document slug. For a title or topic, find the document with `yuque_search`.
-3. In `yuque-mcp@1.2.0`, `yuque_search` returns `{ total, items }`. Use `items` for matches and advance `page` from `1` when more results are needed. Read the source with `yuque_get_doc` and use `yuque_list_books`, `yuque_get_book`, `yuque_list_docs`, or `yuque_get_toc` when the request needs a knowledge-base scope. `yuque_list_books` defaults to the authenticated user when `login` is omitted.
+3. In `yuque-mcp@1.3.1`, `yuque_search` returns `{ total, items }`. Use `items` for matches and advance `page` from `1` when more results are needed. Read the source with `yuque_get_doc` and use `yuque_list_books`, `yuque_get_book`, `yuque_list_docs`, or `yuque_get_toc` when the request needs a knowledge-base scope. `yuque_list_books` defaults to the authenticated user when `login` is omitted.
 4. Cite the document links when reporting facts from the knowledge base. Resolve relative links against the configured Yuque site's origin. If no relevant content is found, say so and try a small number of alternative keywords.
 5. Use `yuque_create_doc` or `yuque_update_doc` only when the user has requested saving or editing. Confirm the destination if it is ambiguous. Read the current document before an update so existing content is preserved. For Markdown updates, send `body` in a separate call from changes to `title`, `slug`, or `public`. If the user only asks for a summary or suggestions, return the result in chat.
 

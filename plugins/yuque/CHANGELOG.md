@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.4.0 — 2026-12-16
+
+- 将两份 MCP 配置从 `yuque-mcp@1.2.0` 升至 `yuque-mcp@1.3.1`，修复文档和知识库搜索有结果却返回零条的问题（[上游 #103](https://github.com/yuque/yuque-mcp-server/pull/103)）。
+- 新增文档大纲、章节读取和章节更新工具。创建 Markdown 文档时默认使用 YMD 引擎。
+- 将 Codex 兼容配置的启动超时从 30 秒延长至 60 秒，减少首次下载 MCP 依赖时的启动失败。
+
 ## 0.3.0 — 2026-12-11
 
 - 将官方 MCP 固定至 `yuque-mcp@1.2.0`，使用 `YUQUE_TOKEN` 和可选的 `YUQUE_HOST`。
